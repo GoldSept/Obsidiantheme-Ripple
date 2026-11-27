@@ -1,0 +1,11 @@
+.markdown-preview-view img {
+  cursor: pointer;
+  vertical-align: text-bottom;
+  transition: box-shadow 0.22s ease-in-out;
+  border-radius: var(--radius-s);
+}
+
+.markdown-preview-view img:not(blockquote img):hover {
+  box-shadow: rgb(0 0 0 / 40%) 0 2px 4px, rgb(0 0 0 / 30%) 0 7px 13px -3px,
+    rgb(0 0 0 / 20%) 0 -3px 0 inset;
+}

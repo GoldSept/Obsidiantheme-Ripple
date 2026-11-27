@@ -1,0 +1,35 @@
+/* 提示 */
+mark.tip {
+  background: #229453;
+  color: #fff;
+}
+
+/* 提醒 */
+mark.warn {
+  background: #fcd217;
+  color: #000;
+}
+
+/* 强调 */
+mark.stress {
+  background: #b60000;
+  color: #fff;
+}
+
+/* 通用 */
+mark.general {
+  background: #17a1dc;
+  color: #fff;
+}
+
+/* 灰色 */
+mark.gray {
+  background: #414141;
+  color: #fff;
+}
+
+/* 暗色 */
+mark.dark {
+  background: #000;
+  color: #fff;
+}

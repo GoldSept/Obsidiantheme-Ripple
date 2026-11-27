@@ -1,0 +1,5 @@
+.modal,
+.prompt {
+  background-color: var(--color-base-00);
+  border-color: var(--color-accent);
+}

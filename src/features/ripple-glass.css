@@ -1,0 +1,92 @@
+/* 已有组件通过这里的选择器接入。自有元素可使用 .ripple-glass。 */
+body {
+	--ripple-glass-static-filter: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxmaWx0ZXIgaWQ9ImNvZGUtZ2xhc3MtZGlzdG9ydGlvbiIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMTIgMC4wMTIiIG51bU9jdGF2ZXM9IjIiIHNlZWQ9IjkyIiByZXN1bHQ9Im5vaXNlIi8+PGZlR2F1c3NpYW5CbHVyIGluPSJub2lzZSIgc3RkRGV2aWF0aW9uPSIyIiByZXN1bHQ9ImJsdXJyZWQiLz48ZmVEaXNwbGFjZW1lbnRNYXAgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iYmx1cnJlZCIgc2NhbGU9Ijg1IiB4Q2hhbm5lbFNlbGVjdG9yPSJSIiB5Q2hhbm5lbFNlbGVjdG9yPSJHIi8+PC9maWx0ZXI+PC9zdmc+#code-glass-distortion");
+}
+
+body.cb-glass-advanced {
+	--ripple-glass-filter: var(
+		--cb-glass-live-filter,
+		var(--ripple-glass-static-filter)
+	);
+	--ripple-glass-frost: var(--cb-glass-frost, 18px);
+	--ripple-glass-tint-color: color-mix(
+		in srgb,
+		var(--cb-glass-tint-color, #fff)
+			calc(var(--cb-glass-tint-gray, 255) * 100% / 255),
+		#000
+	);
+	--ripple-glass-tint: rgb(
+		from var(--ripple-glass-tint-color) r g b /
+			calc(var(--cb-glass-tint-opacity, 0) / 100)
+	);
+	--ripple-glass-inner-color: color-mix(
+		in srgb,
+		var(--cb-glass-inner-color, #fff)
+			calc(var(--cb-glass-inner-gray, 255) * 100% / 255),
+		#000
+	);
+	--ripple-glass-inner-shadow: inset 0 0 var(--cb-glass-inner-blur, 6px)
+		var(--cb-glass-inner-spread, -3px)
+		rgb(from var(--ripple-glass-inner-color) r g b / 70%);
+	--ripple-glass-outer-color: color-mix(
+		in srgb,
+		var(--cb-glass-outer-color, #fff)
+			calc(var(--cb-glass-outer-gray, 255) * 100% / 255),
+		#000
+	);
+	--ripple-glass-outer-shadow: 0 0 var(--cb-glass-outer-blur, 21px)
+		var(--cb-glass-outer-spread, -8px)
+		rgb(from var(--ripple-glass-outer-color) r g b / 30%);
+}
+
+:where(.ripple-glass) {
+	position: relative;
+	box-shadow: var(--ripple-glass-outer-shadow, none);
+}
+
+:where(
+	pre[class*="language"],
+	pre:has(code),
+	body > .menu:not(.mod-sheet),
+	.ripple-glass
+) {
+	isolation: isolate;
+  background-color: transparent !important;
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	/* 表面染色与内阴影。 */
+	&::before {
+		--ripple-glass-overlay: var(
+			--ripple-glass-tint,
+			var(--ripple-glass-default-tint, transparent)
+		);
+
+		z-index: 0;
+		background-color: var(--ripple-glass-surface, transparent);
+		background-image: linear-gradient(
+			var(--ripple-glass-overlay),
+			var(--ripple-glass-overlay)
+		);
+		box-shadow: var(
+			--ripple-glass-inner-shadow,
+			var(--ripple-glass-default-inner-shadow, none)
+		);
+	}
+
+	/* 背景折射独立于前景文字和控件。 */
+	&::after {
+		z-index: -1;
+		backdrop-filter: blur(
+			var(--ripple-glass-frost, var(--ripple-glass-default-frost, 0))
+		);
+		filter: var(--ripple-glass-filter, var(--ripple-glass-static-filter));
+	}
+}

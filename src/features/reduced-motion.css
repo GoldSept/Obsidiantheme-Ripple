@@ -1,0 +1,7 @@
+@media (prefers-reduced-motion: reduce) {
+  .markdown-preview-sizer > .mod-header,
+  .markdown-preview-sizer > .mod-header::after,
+  .markdown-preview-view a.internal-link:hover {
+    animation: none;
+  }
+}

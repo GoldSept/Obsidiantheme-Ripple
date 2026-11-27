@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+	.workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover {
+		.workspace-drawer-vault-switcher-icon {
+			animation: ripple-vault-switcher-icon 0.26s ease-out;
+		}
+	}
+}
+
+@keyframes ripple-vault-switcher-icon {
+	from {
+		rotate: 0deg;
+	}
+	to {
+		rotate: 365deg;
+	}
+}

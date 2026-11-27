@@ -1,0 +1,9 @@
+{
+  "id": "code-glass-controls",
+  "name": "Code Glass Controls",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "将 Style Settings 的噪声频率和扭曲强度应用到代码块的水纹玻璃滤镜。",
+  "author": "Notes",
+  "isDesktopOnly": false
+}

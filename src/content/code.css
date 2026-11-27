@@ -1,0 +1,160 @@
+/* 代码块布局和交互。玻璃层由 features/ripple-glass.css 提供。 */
+:is(pre[class*='language'], pre:has(code)) {
+  --ripple-glass-surface: transparent;
+  /* 若看不清字，使用下方值 */
+  /* --ripple-glass-surface: color-mix(in srgb, var(--background-secondary) 45%, transparent); */
+  --ripple-glass-default-tint: rgb(255 255 255 / 2%);
+
+  position: relative;
+  padding: 1em !important;
+  margin: 0.5em 0 !important;
+  word-break: normal;
+  word-wrap: break-word;
+  white-space: pre;
+  border-radius: var(--radius-xl, var(--radius-l, 12px));
+  transition: box-shadow 0.21s cubic-bezier(0, 0.65, 1, 1.34) .1s;
+
+  &::before {
+    transition: box-shadow 0.21s cubic-bezier(0, 0.65, 1, 1.34) .1s;
+  }
+
+  > code {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    --ripple-glass-default-inner-shadow: inset 0 0 8px -8px rgb(255 255 255 / 90%),
+      inset 0 0 0 1px rgb(255 255 255 / 12%), inset 0 0 18px -8px rgb(255 255 255 / 60%);
+
+    .copy-code-button {
+      animation: copy-code-button-enter 0.2s ease-out;
+    }
+  }
+
+  /* 复制按钮 */
+  .copy-code-button {
+    top: 0.6em;
+    right: 1em;
+    z-index: 2;
+    cursor: pointer;
+    transform-origin: center;
+    transition: color 0.2s linear, background 0.3s ease-in-out, transform 50ms ease-out;
+    &:hover {
+      color: var(--color-accent);
+      background: var(--color-accent-02);
+      backdrop-filter: blur(8px);
+    }
+    &:active {
+      transform: scale(0.95);
+    }
+    &::before,
+    &::after {
+      position: absolute;
+      content: '';
+      width: 150%;
+      left: 50%;
+      height: 100%;
+      transform: translateX(-50%);
+      z-index: -1000;
+      background-repeat: no-repeat;
+    }
+    &:active::after {
+      bottom: -85%;
+      background-image: radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, var(--color-accent) 15%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%);
+      background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 20% 20%, 18% 18%;
+      background-position: 50% 0%;
+      animation: copy-bottom-bubbles 0.4s ease-out;
+    }
+
+    &:active::before {
+      top: -85%;
+      background-image: radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, transparent 20%, var(--color-accent) 20%, transparent 30%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, var(--color-accent) 15%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%);
+      background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%, 10% 10%, 18% 18%;
+      background-position: 50% 120%;
+      animation: copy-top-bubbles 0.4s ease-out;
+    }
+  }
+
+  /* 代码块内部代码样式 */
+  .token:is(.parameter, .keyword, .class) {
+    font-style: italic;
+  }
+
+  .token.function {
+    font-weight: bold;
+  }
+}
+
+@keyframes copy-code-button-enter {
+  0% {
+    transform: scale(0);
+  }
+
+  70% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes copy-top-bubbles {
+  0% {
+    background-position: 5% 90%, 10% 90%, 10% 90%, 15% 90%, 25% 90%, 25% 90%, 40% 90%, 55% 90%, 70% 90%;
+  }
+
+  50% {
+    background-position: 0% 80%, 0% 20%, 10% 40%, 20% 0%, 30% 30%, 22% 50%, 50% 50%, 65% 20%, 90% 30%;
+  }
+
+  100% {
+    background-position: 0% 70%, 0% 10%, 10% 30%, 20% -10%, 30% 20%, 22% 40%, 50% 40%, 65% 10%, 90% 20%;
+    background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+}
+
+@keyframes copy-bottom-bubbles {
+  0% {
+    background-position: 10% -10%, 30% 10%, 55% -10%, 70% -10%, 85% -10%, 70% -10%, 70% 0%;
+  }
+
+  50% {
+    background-position: 0% 80%, 20% 80%, 45% 60%, 60% 100%, 75% 70%, 95% 60%, 105% 0%;
+  }
+
+  100% {
+    background-position: 0% 90%, 20% 90%, 45% 70%, 60% 110%, 75% 80%, 95% 70%, 110% 10%;
+    background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+}
+
+/* 迎合引用块里的过渡效果 */
+code {
+  transition: color 0.42s ease-out, background 0.42s ease-out;
+}
+
+.theme-light :is(pre[class*='language'], pre:has(code)):hover {
+  box-shadow: var(--ripple-glass-outer-shadow,
+    rgb(50 50 93 / 25%) 0 50px 100px -20px, rgb(0 0 0 / 30%) 0 30px 60px -30px,
+    rgb(10 37 64 / 35%) 0 -2px 6px inset);
+}
+
+.theme-dark :is(pre[class*='language'], pre:has(code)):hover {
+  box-shadow: var(--ripple-glass-outer-shadow, rgb(0 0 0 / 30%) 0 19px 38px, rgb(0 0 0 / 22%) 0 15px 12px);
+}

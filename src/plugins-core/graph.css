@@ -1,0 +1,3 @@
+.graph-view.color-fill-focused {
+  color: var(--graph-node-focused, var(--interactive-accent));
+}

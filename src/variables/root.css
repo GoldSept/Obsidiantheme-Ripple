@@ -1,0 +1,18 @@
+/* 好看的主题颜色
+  #0fb7ff;
+  #ff770f;
+*/
+
+body {
+  --list-indent: 2em; /* 列表缩进 */
+
+  /* 主题色透明度 */
+  --color-accent-02: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 20%);
+  --color-accent-04: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 40%);
+  --color-accent-06: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 60%);
+  --color-accent-08: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 80%);
+  --text-highlight-bg: #c100005e; /* 文字高亮背景色 */
+  --line-height-normal: 1.6; /* 文字行高 */
+  --table-border-width: 2px; /* 表格边框宽度 */
+  --scrollbar-active-thumb-bg: var(--color-accent-06); /* 滚动条活动状态背景色 */
+}

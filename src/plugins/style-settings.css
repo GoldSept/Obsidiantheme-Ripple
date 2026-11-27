@@ -1,0 +1,135 @@
+/* @settings
+
+name: 水纹玻璃 · Ripple Glass
+id: notes-code-block-glass
+settings:
+  - id: cb-glass-advanced
+    title: 启用高级参数
+    description: 开启后，代码块和弹出菜单等已接入部件共用下方参数。关闭后恢复各部件的默认玻璃效果。
+    type: class-toggle
+    default: false
+  - id: cb-glass-noise
+    title: 噪声扭曲 · Noise Distortion
+    type: heading
+    level: 2
+    collapsed: false
+  - id: cb-glass-frequency
+    title: 噪声频率
+    description: 安装并启用 Code Glass Controls 后生效。数值越大，折射纹理越细密。
+    type: variable-number-slider
+    min: 1
+    max: 20
+    step: 1
+    default: 6
+  - id: cb-glass-strength
+    title: 扭曲强度
+    description: 安装并启用 Code Glass Controls 后生效。0 保留磨砂和阴影，同时关闭位移。
+    type: variable-number-slider
+    min: 0
+    max: 200
+    step: 1
+    default: 45
+  - id: cb-glass-surface
+    title: 玻璃表面 · Glass Surface
+    type: heading
+    level: 2
+    collapsed: true
+  - id: cb-glass-frost
+    title: 磨砂模糊（px）
+    type: variable-number-slider
+    min: 0
+    max: 30
+    step: 1
+    default: 18
+    format: px
+  - id: cb-glass-tint-gray
+    title: 染色灰度
+    type: variable-number-slider
+    min: 0
+    max: 255
+    step: 1
+    default: 255
+  - id: cb-glass-tint-color
+    title: 染色颜色
+    description: 支持 HEX 输入。灰度为 255 时使用所选原色，降低灰度会使颜色变暗。
+    type: variable-color
+    format: hex
+    default: '#ffffff'
+  - id: cb-glass-tint-opacity
+    title: 染色不透明度（%）
+    description: 0 表示完全透明。提高此值可看清染色效果。
+    type: variable-number-slider
+    min: 0
+    max: 20
+    step: 1
+    default: 0
+  - id: cb-glass-inner
+    title: 内阴影 · Inner Shadow
+    type: heading
+    level: 2
+    collapsed: true
+  - id: cb-glass-inner-spread
+    title: 扩散（px）
+    type: variable-number-slider
+    min: -50
+    max: 50
+    step: 1
+    default: -3
+    format: px
+  - id: cb-glass-inner-blur
+    title: 模糊（px）
+    type: variable-number-slider
+    min: 0
+    max: 50
+    step: 1
+    default: 6
+    format: px
+  - id: cb-glass-inner-gray
+    title: 阴影灰度
+    type: variable-number-slider
+    min: 0
+    max: 255
+    step: 1
+    default: 255
+  - id: cb-glass-inner-color
+    title: 阴影颜色
+    description: 支持 HEX 输入。灰度为 255 时使用所选原色，降低灰度会使颜色变暗。
+    type: variable-color
+    format: hex
+    default: '#ffffff'
+  - id: cb-glass-outer
+    title: 外阴影 · Outer Shadow
+    type: heading
+    level: 2
+    collapsed: true
+  - id: cb-glass-outer-spread
+    title: 扩散（px）
+    type: variable-number-slider
+    min: -50
+    max: 20
+    step: 1
+    default: -8
+    format: px
+  - id: cb-glass-outer-blur
+    title: 模糊（px）
+    type: variable-number-slider
+    min: 0
+    max: 50
+    step: 1
+    default: 21
+    format: px
+  - id: cb-glass-outer-gray
+    title: 阴影灰度
+    type: variable-number-slider
+    min: 0
+    max: 255
+    step: 1
+    default: 255
+  - id: cb-glass-outer-color
+    title: 阴影颜色
+    description: 支持 HEX 输入。灰度为 255 时使用所选原色，降低灰度会使颜色变暗。
+    type: variable-color
+    format: hex
+    default: '#ffffff'
+
+*/

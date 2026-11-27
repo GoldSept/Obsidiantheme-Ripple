@@ -1,0 +1,71 @@
+/* 链接引用块 */
+.internal-embed.markdown-embed {
+  --border-color: #38bdf8;
+  --background-color: #036aa152;
+
+  padding: 5px 24px 0;
+  position: relative;
+  border-radius: 0.5rem;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.42s ease;
+
+  .markdown-embed-content,
+  .markdown-embed-link {
+    z-index: 1;
+  }
+
+  .markdown-embed-content {
+    position: relative;
+  }
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: 0;
+    content: '';
+    pointer-events: none;
+    transition: all 0.5s ease;
+    border-radius: 50%;
+    filter: blur(1rem);
+  }
+
+  &::before {
+    width: 3rem;
+    height: 3rem;
+    right: 0.25rem;
+    top: 0.25rem;
+    background-color: #38bdf8;
+  }
+
+  &::after {
+    width: 5rem;
+    height: 5rem;
+    right: 2rem;
+    top: 0.75rem;
+    background-color: #0891b2;
+  }
+
+  &:hover {
+    --background-color: color-mix(in srgb, var(--background-primary) 82%, #0891b2);
+    --border-color: var(--background-color);
+
+    &::before,
+    &::after {
+      filter: blur(0);
+    }
+
+    &::before {
+      top: 2rem;
+      right: 4rem;
+      bottom: -2rem;
+    }
+
+    &::after {
+      right: -0.5rem;
+      transform: scale(1.5);
+      transition-duration: 0.88s;
+    }
+  }
+}

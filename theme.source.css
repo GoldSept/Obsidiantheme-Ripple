@@ -1,0 +1,1481 @@
+/* src/variables/root.css */
+
+/* 好看的主题颜色
+  #0fb7ff;
+  #ff770f;
+*/
+
+body {
+  --list-indent: 2em; /* 列表缩进 */
+
+  /* 主题色透明度 */
+  --color-accent-02: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 20%);
+  --color-accent-04: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 40%);
+  --color-accent-06: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 60%);
+  --color-accent-08: hsl(var(--accent-h) var(--accent-s) var(--accent-l) / 80%);
+  --text-highlight-bg: #c100005e; /* 文字高亮背景色 */
+  --line-height-normal: 1.6; /* 文字行高 */
+  --table-border-width: 2px; /* 表格边框宽度 */
+  --scrollbar-active-thumb-bg: var(--color-accent-06); /* 滚动条活动状态背景色 */
+}
+
+/* src/variables/theme.css */
+
+/* 明亮模式 */
+.theme-light {
+  --header-title-bg: #fff; /* 顶部标题栏背景色 */
+  --h2-color: #d6508b;
+  --h3-color: #002fa7;
+  --h4-color: #15cbf7;
+  --h5-color: #aa6a4c;
+  --code-background: #ffffff9a;
+}
+
+/* 暗黑模式 */
+.theme-dark {
+  --header-title-bg: #000; /* 顶部标题栏背景色 */
+  --text-normal: #fffff5db; /* 文字颜色 */
+  --h2-color: #559bed;
+  --h3-color: #81d8cf;
+  --h4-color: #dac9b9;
+  --h5-color: #aa6a4c;
+  --code-function: #88a1f8;
+  --code-string: #6ef798;
+  --code-keyword: #f9fba0;
+  --code-value: #ff8528;
+  --code-normal: #cfcfcf;
+  --code-property: #88a1f8;
+  --code-background: #191a1aab;
+  --quote-ball-color: #0fb7ff;
+  --icon-opacity: 1;
+}
+
+/* src/app/workspace.css */
+
+.theme-light {
+	.workspace-split.mod-root {
+		.view-header,
+		.view-content {
+  --color: #E1E1E1;
+  background-color: #F3F3F3;
+  background-image: linear-gradient(0deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%,transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%,transparent),
+      linear-gradient(90deg, transparent 24%, var(--color) 25%, var(--color) 26%, transparent 27%,transparent 74%, var(--color) 75%, var(--color) 76%, transparent 77%,transparent);
+  background-size: 55px 55px;
+			background-attachment: fixed;
+		}
+	}
+}
+
+.theme-dark {
+	.workspace-split.mod-root {
+		.view-header,
+		.view-content {
+			--mx: 0;
+			--my: 0;
+			--a-x: calc(var(--mx) * 8px);
+			--a-y: calc(var(--my) * 8px);
+			--b-x: calc(var(--mx) * -6px);
+			--b-y: calc(var(--my) * -6px);
+			--c-x: calc(var(--mx) * 4px);
+			--c-y: calc(var(--my) * 4px);
+	
+			background:
+				repeating-linear-gradient(
+						45deg,
+						#0000 calc(-650% / 13) calc(50% / 13),
+						#100f0f 0 calc(100% / 13),
+						#0000 0 calc(150% / 13),
+						#100f0f 0 calc(200% / 13),
+						#0000 0 calc(250% / 13),
+						#100f0f 0 calc(300% / 13)
+					)
+					calc(0px + var(--c-x)) calc(0px + var(--c-y)),
+				repeating-linear-gradient(
+						45deg,
+						#0000 calc(-650% / 13) calc(50% / 13),
+						#100f0f 0 calc(100% / 13),
+						#0000 0 calc(150% / 13),
+						#100f0f 0 calc(200% / 13),
+						#0000 0 calc(250% / 13),
+						#100f0f 0 calc(300% / 13)
+					)
+					calc(32px + var(--a-x)) calc(32px + var(--a-y)),
+				repeating-linear-gradient(
+						-45deg,
+						#0000 calc(-650% / 13) calc(50% / 13),
+						#100f0f 0 calc(100% / 13),
+						#0000 0 calc(150% / 13),
+						#100f0f 0 calc(200% / 13),
+						#0000 0 calc(250% / 13),
+						#100f0f 0 calc(300% / 13)
+					)
+					calc(0px + var(--b-x)) calc(0px + var(--b-y)),
+				repeating-linear-gradient(
+						-45deg,
+						#0000 calc(-650% / 13) calc(50% / 13),
+						#100f0f 0 calc(100% / 13),
+						#0000 0 calc(150% / 13),
+						#100f0f 0 calc(200% / 13),
+						#0000 0 calc(250% / 13),
+						#100f0f 0 calc(300% / 13)
+					)
+					calc(32px + var(--a-x)) calc(32px + var(--a-y)) #1e1e1e;
+	
+			background-size: 64px 64px;
+			background-attachment: fixed;
+		}
+	}
+}
+
+/* src/content/text.css */
+
+/* 迎合引用块里的过渡效果 */
+code {
+  transition: color 0.42s ease-out, background 0.42s ease-out;
+}
+
+del,
+.cm-strikethrough {
+  text-decoration: line-through currentcolor 0.12em;
+}
+
+mark {
+  padding: 0.24em 0.26em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+}
+
+:is(p, li) > code,
+table code,
+.cm-inline-code {
+  font-style: italic;
+}
+
+.markdown-preview-view {
+  /* 预览模式下的段落行间距和段间距 */
+  p {
+    line-height: 1.7; /* 行间距保持一致 */
+    margin-top: 0.75em; /* 段首间距保持一致 */
+    margin-bottom: 0.75em; /* 段尾间距保持一致 */
+  }
+
+  /* 预览模式下列表项的行间距和段间距 */
+  ul li,
+  ol li {
+    line-height: 1.7; /* 行间距保持一致 */
+    margin-top: 0.2em; /* 列表项之间的间距保持一致 */
+    margin-bottom: 0.2em; /* 列表项之间的间距保持一致 */
+  }
+
+  /* 预览模式下一级列表的整体边距 */
+  & > ul,
+  & > ol {
+    margin-top: 0.75em; /* 一级列表与文本之间的间距保持一致 */
+    margin-bottom: 0.75em; /* 一级列表与文本之间的间距保持一致 */
+  }
+
+  /* 预览模式下嵌套列表的间距调整 */
+  ul ul,
+  ul ol,
+  ol ul,
+  ol ol {
+    margin-top: 0.2em; /* 嵌套列表与上级列表项之间的间距保持一致 */
+    margin-bottom: 0.2em; /* 嵌套列表与上级列表项之间的间距保持一致 */
+  }
+}
+
+/* src/content/headings.css */
+
+/* 侧边栏展开节点字体样式 */
+.markdown-preview-view h1,
+.cm-header-1 /* 编辑时的标题 */,
+.inline-title {
+	text-shadow: 1px 1px #999;
+}
+
+.inline-title {
+	position: relative;
+	z-index: 2;
+}
+
+/* 编辑模式下恢复标题 margin-bottom */
+.cm-sizer {
+	--inline-title-margin-bottom: 0.5em;
+}
+
+.markdown-preview-view {
+	/* 标题前 */
+	/* :is(
+		h1,
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		.HyperMD-header-1,
+		.HyperMD-header-2,
+		.HyperMD-header-3,
+		.HyperMD-header-4,
+		.HyperMD-header-5,
+		.HyperMD-header-6
+	)::before {
+		content: "§ ";
+		font-size: 0.7em;
+		vertical-align: middle;
+		color: var(--text-accent);
+		font-weight: 500;
+	} */
+	/* 标题后 */
+	:is(
+		h2,
+		h3,
+		h4,
+		h5,
+		h6,
+		.HyperMD-header-1,
+		.HyperMD-header-2,
+		.HyperMD-header-3,
+		.HyperMD-header-4,
+		.HyperMD-header-5,
+		.HyperMD-header-6
+	)::after {
+		margin-left: 8px;
+		display: inline-block;
+		padding: 3px;
+		line-height: 1.1;
+		color: var(--text-muted);
+		border: 1px solid currentcolor;
+		border-radius: 5px;
+		font-size: 10px;
+		vertical-align: middle;
+		opacity: 0.25;
+		text-align: center;
+		font-weight: 400;
+	}
+
+	h2::after {
+		content: "贰";
+	}
+
+	h3::after {
+		content: "叁";
+	}
+
+	h4::after {
+		content: "肆";
+	}
+
+	h5::after {
+		content: "伍";
+	}
+
+	h6::after {
+		content: "陆";
+	}
+}
+
+/* 顶部标题增加上边距 */
+body.show-inline-title {
+	.markdown-preview-sizer .mod-header {
+		--inline-title-margin-bottom: 0; /* 标题默认下边距 */
+
+		position: relative;
+		padding: 15px 0;
+		margin-block-end: 1.5em;
+		text-align: center;
+		overflow: hidden;
+		border-radius: 56% 44% 74% 26% / 73% 38% 62% 27%;
+
+		& + div h1,
+		& + div h2,
+		& + div h3,
+		& + div h4,
+		& + div h5,
+		& + div h6 {
+			margin-top: 20px;
+		}
+	}
+
+	&.theme-dark {
+		.markdown-preview-sizer .mod-header {
+			--c: #09f;
+			--f: blur(1em) brightness(7);
+
+			background-color: var(--header-title-bg);
+			background-image:
+				radial-gradient(4px 100px at 0 235px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 235px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 117.5px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 252px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 252px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 126px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 150px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 150px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 75px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 253px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 253px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 126.5px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 204px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 204px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 102px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 134px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 134px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 67px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 179px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 179px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 89.5px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 299px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 299px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 149.5px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 215px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 215px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 107.5px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 281px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 281px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 140.5px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 158px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 158px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 79px,
+					var(--c) 100%,
+					#0000 150%
+				),
+				radial-gradient(4px 100px at 0 210px, var(--c), #0000),
+				radial-gradient(4px 100px at 300px 210px, var(--c), #0000),
+				radial-gradient(
+					1.5px 1.5px at 150px 105px,
+					var(--c) 100%,
+					#0000 150%
+				);
+			background-size:
+				300px 235px,
+				300px 235px,
+				300px 235px,
+				300px 252px,
+				300px 252px,
+				300px 252px,
+				300px 150px,
+				300px 150px,
+				300px 150px,
+				300px 253px,
+				300px 253px,
+				300px 253px,
+				300px 204px,
+				300px 204px,
+				300px 204px,
+				300px 134px,
+				300px 134px,
+				300px 134px,
+				300px 179px,
+				300px 179px,
+				300px 179px,
+				300px 299px,
+				300px 299px,
+				300px 299px,
+				300px 215px,
+				300px 215px,
+				300px 215px,
+				300px 281px,
+				300px 281px,
+				300px 281px,
+				300px 158px,
+				300px 158px,
+				300px 158px,
+				300px 210px,
+				300px 210px,
+				300px 210px;
+
+			&::after {
+				content: "";
+				position: absolute;
+				inset: 0;
+				pointer-events: none;
+				z-index: 1;
+				background-image: radial-gradient(
+					circle at 50% 50%,
+					#0000 0,
+					#0000 2px,
+					rgb(10 10 10) 2px
+				);
+				background-size: 8px 8px;
+				animation: ripple-hue 15s linear infinite;
+			}
+		}
+	}
+
+	&.theme-light {
+		.markdown-preview-sizer .mod-header {
+			background:
+				linear-gradient(
+					45deg,
+					transparent 33.33%,
+					rgba(57, 144, 179, 0.1) 33.33%,
+					rgba(0, 0, 0, 0.1) 66.66%,
+					transparent 66.66%
+				),
+				lightblue;
+			background-size: 20px 20px;
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		&.theme-light .markdown-preview-sizer .mod-header {
+			animation: l-ripple-header 60s linear infinite;
+		}
+		&.theme-dark .markdown-preview-sizer .mod-header {
+			animation: d-ripple-header 150s linear infinite;
+			&::after {
+				animation: ripple-hue 15s linear infinite;
+			}
+		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@keyframes ripple-hue {
+		0% {
+			backdrop-filter: var(--f) hue-rotate(0deg);
+		}
+
+		100% {
+			backdrop-filter: var(--f) hue-rotate(360deg);
+		}
+	}
+
+	@keyframes l-ripple-header {
+		0% {
+			background-position: 0% 0%;
+		}
+
+		100% {
+			background-position: 100% 500%;
+		}
+	}
+
+	@keyframes d-ripple-header {
+		0% {
+			background-position:
+				0 220px,
+				3px 220px,
+				151.5px 337.5px,
+				25px 24px,
+				28px 24px,
+				176.5px 150px,
+				50px 16px,
+				53px 16px,
+				201.5px 91px,
+				75px 224px,
+				78px 224px,
+				226.5px 350.5px,
+				100px 19px,
+				103px 19px,
+				251.5px 121px,
+				125px 120px,
+				128px 120px,
+				276.5px 187px,
+				150px 31px,
+				153px 31px,
+				301.5px 120.5px,
+				175px 235px,
+				178px 235px,
+				326.5px 384.5px,
+				200px 121px,
+				203px 121px,
+				351.5px 228.5px,
+				225px 224px,
+				228px 224px,
+				376.5px 364.5px,
+				250px 26px,
+				253px 26px,
+				401.5px 105px,
+				275px 75px,
+				278px 75px,
+				426.5px 180px;
+		}
+
+		100% {
+			background-position:
+				0 6800px,
+				3px 6800px,
+				151.5px 6917.5px,
+				25px 13632px,
+				28px 13632px,
+				176.5px 13758px,
+				50px 5416px,
+				53px 5416px,
+				201.5px 5491px,
+				75px 17175px,
+				78px 17175px,
+				226.5px 17301.5px,
+				100px 5119px,
+				103px 5119px,
+				251.5px 5221px,
+				125px 8428px,
+				128px 8428px,
+				276.5px 8495px,
+				150px 9876px,
+				153px 9876px,
+				301.5px 9965.5px,
+				175px 13391px,
+				178px 13391px,
+				326.5px 13540.5px,
+				200px 14741px,
+				203px 14741px,
+				351.5px 14848.5px,
+				225px 18770px,
+				228px 18770px,
+				376.5px 18910.5px,
+				250px 5082px,
+				253px 5082px,
+				401.5px 5161px,
+				275px 6375px,
+				278px 6375px,
+				426.5px 6480px;
+		}
+	}
+}
+
+/* 隐藏内容引用展示的标题 */
+.internal-embed,
+.popover.hover-popover {
+	.markdown-preview-sizer > .mod-header {
+		display: none;
+	}
+}
+
+/* src/content/links.css */
+
+/* 双链元素 */
+.markdown-preview-view .internal-link {
+  display: inline-block;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+  line-height: 1.1;
+  font-weight: var(--font-extrabold);
+  border-image: var(--text-decoration-gradual-color) 1;
+  border-bottom-width: 0;
+  border-bottom-style: solid;
+  color: transparent !important;
+  background-size: 200% 100%;
+  background-position: 0 0;
+  background-clip: text;
+  transition: all 60ms ease-out;
+
+  &:hover {
+    color: transparent !important;
+    border-bottom-width: 2px;
+    text-decoration-line: none !important;
+    animation: ripple-link-roll 2.2s linear infinite;
+  }
+}
+
+.theme-dark .markdown-preview-view .internal-link {
+  --text-gradual-color: linear-gradient(-225deg, #69eacb 0%, #eaccf8 25%, #6654f1 50%, #eaccf8 75%, #69eacb 100%);
+  --text-decoration-gradual-color: linear-gradient(-225deg, #69eacb 0%, #eaccf8 50%, #6654f1 100%);
+
+  background-image: var(--text-gradual-color);
+}
+
+.theme-light .markdown-preview-view .internal-link {
+  --text-gradual-color: linear-gradient(-225deg, #ff0844 0%, #fdaa90 25%, #fc4792 50%, #fdaa90 75%, #ff0844 100%);
+  --text-decoration-gradual-color: linear-gradient(-225deg, #ff0844 0%, #fdaa90 50%, #fc4792 100%);
+
+  background-image: var(--text-gradual-color);
+}
+
+@keyframes ripple-link-roll {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.external-link {
+  background-position-y: -1px;
+}
+
+/* src/features/reduced-motion.css */
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-preview-sizer > .mod-header,
+  .markdown-preview-sizer > .mod-header::after,
+  .markdown-preview-view a.internal-link:hover {
+    animation: none;
+  }
+}
+
+/* src/content/blockquotes.css */
+
+/* 引用块 */
+blockquote {
+  --ball-front-color: var(--color-accent);
+  --ball-front-hover-color: var(--color-accent-02);
+  --ball-front-x: 2rem;
+  --ball-back-x: 0.25rem;
+
+  padding: var(--size-4-4) var(--size-4-2) var(--size-4-4) var(--size-4-6) !important;
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+  perspective: 800px;
+
+  &::before,
+  &::after {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+    z-index: -10;
+    border-radius: 50%;
+    filter: blur(1rem);
+    transition: all 0.5s ease;
+  }
+
+  &::after {
+    width: 5rem;
+    height: 5rem;
+    top: 30%;
+    right: var(--ball-front-x);
+    background-color: var(--ball-front-color);
+  }
+
+  &::before {
+    width: 3rem;
+    height: 3rem;
+    top: 15%;
+    right: var(--ball-back-x);
+    background-color: var(--ball-back-color);
+  }
+
+  &:hover {
+    --ball-front-x: -2rem;
+    --ball-back-x: 3rem;
+    --code-normal: var(--ball-front-color);
+    --code-background: var(--ball-front-hover-color);
+
+    color: var(--ball-front-color);
+    border-color: var(--ball-front-color);
+
+    &::after,
+    &::before {
+      animation-play-state: paused;
+    }
+
+    &::before {
+      bottom: 2rem;
+      filter: blur(0.6rem);
+      box-shadow: 20px 20px 20px 30px var(--ball-back-hover-shadow);
+    }
+  }
+}
+
+.theme-dark {
+  --ball-back-color: #7928ca;
+  --ball-back-hover-shadow: #a21caf;
+}
+
+.theme-light {
+  --ball-back-color: #fc4792;
+  --ball-back-hover-shadow: #fc1475;
+}
+
+/* src/content/embeds-transclusions.css */
+
+/* 链接引用块 */
+.internal-embed.markdown-embed {
+  --border-color: #38bdf8;
+  --background-color: #036aa152;
+
+  padding: 5px 24px 0;
+  position: relative;
+  border-radius: 0.5rem;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  transition: all 0.42s ease;
+
+  .markdown-embed-content,
+  .markdown-embed-link {
+    z-index: 1;
+  }
+
+  .markdown-embed-content {
+    position: relative;
+  }
+
+  &::before,
+  &::after {
+    position: absolute;
+    z-index: 0;
+    content: '';
+    pointer-events: none;
+    transition: all 0.5s ease;
+    border-radius: 50%;
+    filter: blur(1rem);
+  }
+
+  &::before {
+    width: 3rem;
+    height: 3rem;
+    right: 0.25rem;
+    top: 0.25rem;
+    background-color: #38bdf8;
+  }
+
+  &::after {
+    width: 5rem;
+    height: 5rem;
+    right: 2rem;
+    top: 0.75rem;
+    background-color: #0891b2;
+  }
+
+  &:hover {
+    --background-color: color-mix(in srgb, var(--background-primary) 82%, #0891b2);
+    --border-color: var(--background-color);
+
+    &::before,
+    &::after {
+      filter: blur(0);
+    }
+
+    &::before {
+      top: 2rem;
+      right: 4rem;
+      bottom: -2rem;
+    }
+
+    &::after {
+      right: -0.5rem;
+      transform: scale(1.5);
+      transition-duration: 0.88s;
+    }
+  }
+}
+
+/* src/content/tables.css */
+
+.markdown-preview-view {
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  th:first-of-type {
+    border-top-left-radius: 8px;
+  }
+
+  th:last-of-type {
+    border-top-right-radius: 8px;
+  }
+
+  tbody tr:last-of-type td:first-of-type {
+    border-bottom-left-radius: 8px;
+  }
+
+  tbody tr:last-of-type td:last-of-type {
+    border-bottom-right-radius: 8px;
+  }
+
+  :is(td, th) {
+    border-width: 0 var(--table-border-width) var(--table-border-width) 0;
+  }
+}
+
+/* src/content/images.css */
+
+.markdown-preview-view img {
+  cursor: pointer;
+  vertical-align: text-bottom;
+  transition: box-shadow 0.22s ease-in-out;
+  border-radius: var(--radius-s);
+}
+
+.markdown-preview-view img:not(blockquote img):hover {
+  box-shadow: rgb(0 0 0 / 40%) 0 2px 4px, rgb(0 0 0 / 30%) 0 7px 13px -3px,
+    rgb(0 0 0 / 20%) 0 -3px 0 inset;
+}
+
+/* src/features/highlights.css */
+
+/* 提示 */
+mark.tip {
+  background: #229453;
+  color: #fff;
+}
+
+/* 提醒 */
+mark.warn {
+  background: #fcd217;
+  color: #000;
+}
+
+/* 强调 */
+mark.stress {
+  background: #b60000;
+  color: #fff;
+}
+
+/* 通用 */
+mark.general {
+  background: #17a1dc;
+  color: #fff;
+}
+
+/* 灰色 */
+mark.gray {
+  background: #414141;
+  color: #fff;
+}
+
+/* 暗色 */
+mark.dark {
+  background: #000;
+  color: #fff;
+}
+
+/* src/features/keyboard-keys.css */
+
+/* stylelint-disable-next-line selector-class-pattern -- 可在笔记中增加的自定义按键样式类名 */
+button.__key {
+  --key-text-color: #969faf;
+  --docsearch-key-shadow: inset 0 -2px 0 0 #cdcde6, inset 0 0 1px 1px #fff, 0 1px 2px 1px #1e235a66;
+  --docsearch-key-gradient: linear-gradient(-225deg, #d5dbe4, #f8f8f8);
+
+  border: none;
+  background: var(--docsearch-key-gradient);
+  border-radius: 3px;
+  box-shadow: var(--docsearch-key-shadow);
+  color: var(--key-text-color);
+  cursor: pointer;
+  height: 1.5em;
+  text-align: center;
+  padding: 0 0.5em;
+  margin: 0.2em 0.1em;
+  display: inline-block;
+  text-transform: uppercase;
+  font-weight: bold;
+  font-size: 1em;
+  min-width: 1em;
+  line-height: 1em;
+  user-select: none;
+}
+
+/* src/features/file-labels.css */
+
+/* stylelint-disable-next-line selector-class-pattern -- 沿用笔记中的文件名类名 */
+.__single_file {
+  font-size: 13px;
+  font-style: italic;
+
+  &::before {
+    content: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAUNJREFUOE9jZEAC0///V0DmE8vOZGR8AFPLCGNk/P+fcHPZ+/nEGoKsTj1KMHEGI+MCkBjcwKiP/+ufb3nfQI6Bkj6CDcv4GRuHsIET7bgZdGXY8Pr+4M0fDI1nv4PVEPSyIT8TgwIvE14D1z/5A5cnaCCpEUPQwEAZFgYHJXa85t589Ydh2o2fxHk5S4OdQV2MBa+BB+79ZIB5m6ALqe5lUg00jxJ07GBkPEBxwmblEXwg4sCwAJZLSDYQFFa2fAwLHzIwgAsRmKuQfURSXoYVAgrr/zuADPn7mEGB8T2D/KN6SD4m2YUwAyWi9v4Ha2bjf/B8gYkiRS7c8YHhwI/sffdBhrH7Gyc+CIREBlku3B8txCg76X/Cn3Nn69n7jR0fCCIKVgwDCRWwMO/KNf6vRw4z9CQGjxSQBK4qALmIJ5RGAToozxXx0B3ZAAAAAElFTkSuQmCC");
+    vertical-align: middle;
+    margin-right: 2px;
+  }
+}
+
+/* src/content/mermaid.css */
+
+.markdown-preview-view .mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-top: 12px;
+}
+
+.mermaid {
+  g text span,
+  g text,
+  [class~="nodeLabel"] {
+    letter-spacing: -0.2px;
+  }
+}
+
+/* src/plugins/style-settings.css */
+
+/* @settings
+
+name: 水纹玻璃 · Ripple Glass
+id: notes-code-block-glass
+settings:
+  - id: cb-glass-advanced
+    title: 启用高级参数
+    description: 开启后，代码块和弹出菜单等已接入部件共用下方参数。关闭后恢复各部件的默认玻璃效果。
+    type: class-toggle
+    default: false
+  - id: cb-glass-noise
+    title: 噪声扭曲 · Noise Distortion
+    type: heading
+    level: 2
+    collapsed: false
+  - id: cb-glass-frequency
+    title: 噪声频率
+    description: 安装并启用 Code Glass Controls 后生效。数值越大，折射纹理越细密。
+    type: variable-number-slider
+    min: 1
+    max: 20
+    step: 1
+    default: 6
+  - id: cb-glass-strength
+    title: 扭曲强度
+    description: 安装并启用 Code Glass Controls 后生效。0 保留磨砂和阴影，同时关闭位移。
+    type: variable-number-slider
+    min: 0
+    max: 200
+    step: 1
+    default: 45
+  - id: cb-glass-surface
+    title: 玻璃表面 · Glass Surface
+    type: heading
+    level: 2
+    collapsed: true
+  - id: cb-glass-frost
+    title: 磨砂模糊（px）
+    type: variable-number-slider
+    min: 0
+    max: 30
+    step: 1
+    default: 18
+    format: px
+  - id: cb-glass-tint-gray
+    title: 染色灰度
+    type: variable-number-slider
+    min: 0
+    max: 255
+    step: 1
+    default: 255
+  - id: cb-glass-tint-color
+    title: 染色颜色
+    description: 支持 HEX 输入。灰度为 255 时使用所选原色，降低灰度会使颜色变暗。
+    type: variable-color
+    format: hex
+    default: '#ffffff'
+  - id: cb-glass-tint-opacity
+    title: 染色不透明度（%）
+    description: 0 表示完全透明。提高此值可看清染色效果。
+    type: variable-number-slider
+    min: 0
+    max: 20
+    step: 1
+    default: 0
+  - id: cb-glass-inner
+    title: 内阴影 · Inner Shadow
+    type: heading
+    level: 2
+    collapsed: true
+  - id: cb-glass-inner-spread
+    title: 扩散（px）
+    type: variable-number-slider
+    min: -50
+    max: 50
+    step: 1
+    default: -3
+    format: px
+  - id: cb-glass-inner-blur
+    title: 模糊（px）
+    type: variable-number-slider
+    min: 0
+    max: 50
+    step: 1
+    default: 6
+    format: px
+  - id: cb-glass-inner-gray
+    title: 阴影灰度
+    type: variable-number-slider
+    min: 0
+    max: 255
+    step: 1
+    default: 255
+  - id: cb-glass-inner-color
+    title: 阴影颜色
+    description: 支持 HEX 输入。灰度为 255 时使用所选原色，降低灰度会使颜色变暗。
+    type: variable-color
+    format: hex
+    default: '#ffffff'
+  - id: cb-glass-outer
+    title: 外阴影 · Outer Shadow
+    type: heading
+    level: 2
+    collapsed: true
+  - id: cb-glass-outer-spread
+    title: 扩散（px）
+    type: variable-number-slider
+    min: -50
+    max: 20
+    step: 1
+    default: -8
+    format: px
+  - id: cb-glass-outer-blur
+    title: 模糊（px）
+    type: variable-number-slider
+    min: 0
+    max: 50
+    step: 1
+    default: 21
+    format: px
+  - id: cb-glass-outer-gray
+    title: 阴影灰度
+    type: variable-number-slider
+    min: 0
+    max: 255
+    step: 1
+    default: 255
+  - id: cb-glass-outer-color
+    title: 阴影颜色
+    description: 支持 HEX 输入。灰度为 255 时使用所选原色，降低灰度会使颜色变暗。
+    type: variable-color
+    format: hex
+    default: '#ffffff'
+
+*/
+
+/* src/features/ripple-glass.css */
+
+/* 已有组件通过这里的选择器接入。自有元素可使用 .ripple-glass。 */
+body {
+	--ripple-glass-static-filter: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxmaWx0ZXIgaWQ9ImNvZGUtZ2xhc3MtZGlzdG9ydGlvbiIgeD0iMCUiIHk9IjAlIiB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMTIgMC4wMTIiIG51bU9jdGF2ZXM9IjIiIHNlZWQ9IjkyIiByZXN1bHQ9Im5vaXNlIi8+PGZlR2F1c3NpYW5CbHVyIGluPSJub2lzZSIgc3RkRGV2aWF0aW9uPSIyIiByZXN1bHQ9ImJsdXJyZWQiLz48ZmVEaXNwbGFjZW1lbnRNYXAgaW49IlNvdXJjZUdyYXBoaWMiIGluMj0iYmx1cnJlZCIgc2NhbGU9Ijg1IiB4Q2hhbm5lbFNlbGVjdG9yPSJSIiB5Q2hhbm5lbFNlbGVjdG9yPSJHIi8+PC9maWx0ZXI+PC9zdmc+#code-glass-distortion");
+}
+
+body.cb-glass-advanced {
+	--ripple-glass-filter: var(
+		--cb-glass-live-filter,
+		var(--ripple-glass-static-filter)
+	);
+	--ripple-glass-frost: var(--cb-glass-frost, 18px);
+	--ripple-glass-tint-color: color-mix(
+		in srgb,
+		var(--cb-glass-tint-color, #fff)
+			calc(var(--cb-glass-tint-gray, 255) * 100% / 255),
+		#000
+	);
+	--ripple-glass-tint: rgb(
+		from var(--ripple-glass-tint-color) r g b /
+			calc(var(--cb-glass-tint-opacity, 0) / 100)
+	);
+	--ripple-glass-inner-color: color-mix(
+		in srgb,
+		var(--cb-glass-inner-color, #fff)
+			calc(var(--cb-glass-inner-gray, 255) * 100% / 255),
+		#000
+	);
+	--ripple-glass-inner-shadow: inset 0 0 var(--cb-glass-inner-blur, 6px)
+		var(--cb-glass-inner-spread, -3px)
+		rgb(from var(--ripple-glass-inner-color) r g b / 70%);
+	--ripple-glass-outer-color: color-mix(
+		in srgb,
+		var(--cb-glass-outer-color, #fff)
+			calc(var(--cb-glass-outer-gray, 255) * 100% / 255),
+		#000
+	);
+	--ripple-glass-outer-shadow: 0 0 var(--cb-glass-outer-blur, 21px)
+		var(--cb-glass-outer-spread, -8px)
+		rgb(from var(--ripple-glass-outer-color) r g b / 30%);
+}
+
+:where(.ripple-glass) {
+	position: relative;
+	box-shadow: var(--ripple-glass-outer-shadow, none);
+}
+
+:where(
+	pre[class*="language"],
+	pre:has(code),
+	body > .menu:not(.mod-sheet),
+	.ripple-glass
+) {
+	isolation: isolate;
+  background-color: transparent !important;
+
+	&::before,
+	&::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	/* 表面染色与内阴影。 */
+	&::before {
+		--ripple-glass-overlay: var(
+			--ripple-glass-tint,
+			var(--ripple-glass-default-tint, transparent)
+		);
+
+		z-index: 0;
+		background-color: var(--ripple-glass-surface, transparent);
+		background-image: linear-gradient(
+			var(--ripple-glass-overlay),
+			var(--ripple-glass-overlay)
+		);
+		box-shadow: var(
+			--ripple-glass-inner-shadow,
+			var(--ripple-glass-default-inner-shadow, none)
+		);
+	}
+
+	/* 背景折射独立于前景文字和控件。 */
+	&::after {
+		z-index: -1;
+		backdrop-filter: blur(
+			var(--ripple-glass-frost, var(--ripple-glass-default-frost, 0))
+		);
+		filter: var(--ripple-glass-filter, var(--ripple-glass-static-filter));
+	}
+}
+
+/* src/content/code.css */
+
+/* 代码块布局和交互。玻璃层由 features/ripple-glass.css 提供。 */
+:is(pre[class*='language'], pre:has(code)) {
+  --ripple-glass-surface: transparent;
+  /* 若看不清字，使用下方值 */
+  /* --ripple-glass-surface: color-mix(in srgb, var(--background-secondary) 45%, transparent); */
+  --ripple-glass-default-tint: rgb(255 255 255 / 2%);
+
+  position: relative;
+  padding: 1em !important;
+  margin: 0.5em 0 !important;
+  word-break: normal;
+  word-wrap: break-word;
+  white-space: pre;
+  border-radius: var(--radius-xl, var(--radius-l, 12px));
+  transition: box-shadow 0.21s cubic-bezier(0, 0.65, 1, 1.34) .1s;
+
+  &::before {
+    transition: box-shadow 0.21s cubic-bezier(0, 0.65, 1, 1.34) .1s;
+  }
+
+  > code {
+    position: relative;
+    z-index: 1;
+  }
+
+  &:hover {
+    --ripple-glass-default-inner-shadow: inset 0 0 8px -8px rgb(255 255 255 / 90%),
+      inset 0 0 0 1px rgb(255 255 255 / 12%), inset 0 0 18px -8px rgb(255 255 255 / 60%);
+
+    .copy-code-button {
+      animation: copy-code-button-enter 0.2s ease-out;
+    }
+  }
+
+  /* 复制按钮 */
+  .copy-code-button {
+    top: 0.6em;
+    right: 1em;
+    z-index: 2;
+    cursor: pointer;
+    transform-origin: center;
+    transition: color 0.2s linear, background 0.3s ease-in-out, transform 50ms ease-out;
+    &:hover {
+      color: var(--color-accent);
+      background: var(--color-accent-02);
+      backdrop-filter: blur(8px);
+    }
+    &:active {
+      transform: scale(0.95);
+    }
+    &::before,
+    &::after {
+      position: absolute;
+      content: '';
+      width: 150%;
+      left: 50%;
+      height: 100%;
+      transform: translateX(-50%);
+      z-index: -1000;
+      background-repeat: no-repeat;
+    }
+    &:active::after {
+      bottom: -85%;
+      background-image: radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, var(--color-accent) 15%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%);
+      background-size: 15% 15%, 20% 20%, 18% 18%, 20% 20%, 15% 15%, 20% 20%, 18% 18%;
+      background-position: 50% 0%;
+      animation: copy-bottom-bubbles 0.4s ease-out;
+    }
+
+    &:active::before {
+      top: -85%;
+      background-image: radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, transparent 20%, var(--color-accent) 20%, transparent 30%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, transparent 10%, var(--color-accent) 15%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%),
+        radial-gradient(circle, var(--color-accent) 20%, transparent 20%);
+      background-size: 10% 10%, 20% 20%, 15% 15%, 20% 20%, 18% 18%, 10% 10%, 15% 15%, 10% 10%, 18% 18%;
+      background-position: 50% 120%;
+      animation: copy-top-bubbles 0.4s ease-out;
+    }
+  }
+
+  /* 代码块内部代码样式 */
+  .token:is(.parameter, .keyword, .class) {
+    font-style: italic;
+  }
+
+  .token.function {
+    font-weight: bold;
+  }
+}
+
+@keyframes copy-code-button-enter {
+  0% {
+    transform: scale(0);
+  }
+
+  70% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes copy-top-bubbles {
+  0% {
+    background-position: 5% 90%, 10% 90%, 10% 90%, 15% 90%, 25% 90%, 25% 90%, 40% 90%, 55% 90%, 70% 90%;
+  }
+
+  50% {
+    background-position: 0% 80%, 0% 20%, 10% 40%, 20% 0%, 30% 30%, 22% 50%, 50% 50%, 65% 20%, 90% 30%;
+  }
+
+  100% {
+    background-position: 0% 70%, 0% 10%, 10% 30%, 20% -10%, 30% 20%, 22% 40%, 50% 40%, 65% 10%, 90% 20%;
+    background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+}
+
+@keyframes copy-bottom-bubbles {
+  0% {
+    background-position: 10% -10%, 30% 10%, 55% -10%, 70% -10%, 85% -10%, 70% -10%, 70% 0%;
+  }
+
+  50% {
+    background-position: 0% 80%, 20% 80%, 45% 60%, 60% 100%, 75% 70%, 95% 60%, 105% 0%;
+  }
+
+  100% {
+    background-position: 0% 90%, 20% 90%, 45% 70%, 60% 110%, 75% 80%, 95% 70%, 110% 10%;
+    background-size: 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+  }
+}
+
+/* 迎合引用块里的过渡效果 */
+code {
+  transition: color 0.42s ease-out, background 0.42s ease-out;
+}
+
+.theme-light :is(pre[class*='language'], pre:has(code)):hover {
+  box-shadow: var(--ripple-glass-outer-shadow,
+    rgb(50 50 93 / 25%) 0 50px 100px -20px, rgb(0 0 0 / 30%) 0 30px 60px -30px,
+    rgb(10 37 64 / 35%) 0 -2px 6px inset);
+}
+
+.theme-dark :is(pre[class*='language'], pre:has(code)):hover {
+  box-shadow: var(--ripple-glass-outer-shadow, rgb(0 0 0 / 30%) 0 19px 38px, rgb(0 0 0 / 22%) 0 15px 12px);
+}
+
+/* src/plugins/monaco-editor.css */
+
+/* 内嵌 vscode 编辑器 */
+.monaco-editor,
+.monaco-editor .margin,
+.monaco-editor-background {
+  background-color: var(--background-primary);
+}
+
+/* src/plugins-core/file-explorer.css */
+
+/* 侧边栏展开节点字体样式 - 过渡 */
+.mod-left-split {
+  .nav-file-title,
+  .nav-folder-title {
+    cursor: pointer;
+  }
+
+  .nav-folder-title {
+    transition: color 0.12s ease-out, font-weight 0.13s ease-out;
+
+    .nav-folder-collapse-indicator::after {
+      content: '🌒';
+    }
+  }
+
+  .nav-file {
+    .nav-file-title {
+      .nav-file-title-content::before {
+        content: '⭐';
+        position: absolute;
+        margin-left: calc(-1 * var(--size-4-5));
+        width: var(--size-4-4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: var(--icon-opacity);
+        color: var(--icon-color);
+        flex: 0 0 auto;
+      }
+    }
+  }
+}
+
+.mod-left-split .nav-folder-children .nav-folder:not(.is-collapsed) > .nav-folder-title {
+  :is(.svg-icon, .nav-folder-title-content) {
+    color: var(--color-accent-08);
+    font-weight: var(--font-bold);
+    text-shadow: 1px 1px 2px rgb(0 0 0 / 20%);
+  }
+
+  .nav-folder-collapse-indicator::after {
+    content: '🌕';
+  }
+}
+
+/* src/components/modals.css */
+
+.modal,
+.prompt {
+  background-color: var(--color-base-00);
+  border-color: var(--color-accent);
+}
+
+/* src/components/popovers.css */
+
+/* [设置 - 斜杠快捷命令 - 链接 - 第三方插件市场详情]窗口背景颜色 */
+:is(
+	.vertical-tab-content-container,
+	.suggestion-container,
+	.popover,
+	.modal-container .community-modal-details
+) {
+	background-color: var(--color-base-00);
+	box-shadow:
+		rgb(0 0 0 / 19%) 0 10px 20px,
+		rgb(0 0 0 / 23%) 0 6px 6px;
+}
+
+/* 保持弹出菜单的原生定位，给s水纹玻璃提供可读的底色。 */
+body > .menu:not(.mod-sheet) {
+	--ripple-glass-surface: transparent;
+	/* 若看不清字，使用下方值 */
+	/* --ripple-glass-surface: color-mix(in srgb, var(--background-secondary) 35%, transparent); */
+	--ripple-glass-default-frost: 12px;
+
+	box-shadow: var(--ripple-glass-outer-shadow, var(--menu-shadow));
+}
+
+body > .menu:not(.mod-sheet) > .menu-scroll {
+	position: relative;
+	z-index: 1;
+}
+
+/* 由于性能问题，仅开放 macOS 系统的弹出层动画效果 */
+@media (prefers-reduced-motion: no-preference) {
+	body.mod-macos {
+		& > .menu {
+			transform-origin: left top;
+			transform: translateZ(0);
+			animation-name: ripple-vault-menu-open;
+			animation-duration: 0.1s;
+			animation-fill-mode: backwards;
+		}
+
+		@keyframes ripple-vault-menu-open {
+			0% {
+				transform: scale(0);
+				filter: blur(10px);
+			}
+
+			50% {
+				filter: blur(20px);
+			}
+
+			70% {
+				transform: scale(1.05);
+				filter: blur(2px);
+			}
+
+			100% {
+				transform: scale(1);
+				filter: none;
+			}
+		}
+	}
+}
+
+/* src/components/vault-switcher.css */
+
+@media (prefers-reduced-motion: no-preference) {
+	.workspace-sidedock-vault-profile .workspace-drawer-vault-switcher:hover {
+		.workspace-drawer-vault-switcher-icon {
+			animation: ripple-vault-switcher-icon 0.26s ease-out;
+		}
+	}
+}
+
+@keyframes ripple-vault-switcher-icon {
+	from {
+		rotate: 0deg;
+	}
+	to {
+		rotate: 365deg;
+	}
+}
+
+/* src/plugins-core/graph.css */
+
+.graph-view.color-fill-focused {
+  color: var(--graph-node-focused, var(--interactive-accent));
+}

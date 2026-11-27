@@ -1,0 +1,54 @@
+/* 迎合引用块里的过渡效果 */
+code {
+  transition: color 0.42s ease-out, background 0.42s ease-out;
+}
+
+del,
+.cm-strikethrough {
+  text-decoration: line-through currentcolor 0.12em;
+}
+
+mark {
+  padding: 0.24em 0.26em;
+  border-radius: 3px;
+  box-decoration-break: clone;
+}
+
+:is(p, li) > code,
+table code,
+.cm-inline-code {
+  font-style: italic;
+}
+
+.markdown-preview-view {
+  /* 预览模式下的段落行间距和段间距 */
+  p {
+    line-height: 1.7; /* 行间距保持一致 */
+    margin-top: 0.75em; /* 段首间距保持一致 */
+    margin-bottom: 0.75em; /* 段尾间距保持一致 */
+  }
+
+  /* 预览模式下列表项的行间距和段间距 */
+  ul li,
+  ol li {
+    line-height: 1.7; /* 行间距保持一致 */
+    margin-top: 0.2em; /* 列表项之间的间距保持一致 */
+    margin-bottom: 0.2em; /* 列表项之间的间距保持一致 */
+  }
+
+  /* 预览模式下一级列表的整体边距 */
+  & > ul,
+  & > ol {
+    margin-top: 0.75em; /* 一级列表与文本之间的间距保持一致 */
+    margin-bottom: 0.75em; /* 一级列表与文本之间的间距保持一致 */
+  }
+
+  /* 预览模式下嵌套列表的间距调整 */
+  ul ul,
+  ul ol,
+  ol ul,
+  ol ol {
+    margin-top: 0.2em; /* 嵌套列表与上级列表项之间的间距保持一致 */
+    margin-bottom: 0.2em; /* 嵌套列表与上级列表项之间的间距保持一致 */
+  }
+}

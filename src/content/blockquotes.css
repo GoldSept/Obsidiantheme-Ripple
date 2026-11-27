@@ -1,0 +1,73 @@
+/* 引用块 */
+blockquote {
+  --ball-front-color: var(--color-accent);
+  --ball-front-hover-color: var(--color-accent-02);
+  --ball-front-x: 2rem;
+  --ball-back-x: 0.25rem;
+
+  padding: var(--size-4-4) var(--size-4-2) var(--size-4-4) var(--size-4-6) !important;
+  position: relative;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  transition: all 0.22s ease;
+  perspective: 800px;
+
+  &::before,
+  &::after {
+    position: absolute;
+    content: '';
+    pointer-events: none;
+    z-index: -10;
+    border-radius: 50%;
+    filter: blur(1rem);
+    transition: all 0.5s ease;
+  }
+
+  &::after {
+    width: 5rem;
+    height: 5rem;
+    top: 30%;
+    right: var(--ball-front-x);
+    background-color: var(--ball-front-color);
+  }
+
+  &::before {
+    width: 3rem;
+    height: 3rem;
+    top: 15%;
+    right: var(--ball-back-x);
+    background-color: var(--ball-back-color);
+  }
+
+  &:hover {
+    --ball-front-x: -2rem;
+    --ball-back-x: 3rem;
+    --code-normal: var(--ball-front-color);
+    --code-background: var(--ball-front-hover-color);
+
+    color: var(--ball-front-color);
+    border-color: var(--ball-front-color);
+
+    &::after,
+    &::before {
+      animation-play-state: paused;
+    }
+
+    &::before {
+      bottom: 2rem;
+      filter: blur(0.6rem);
+      box-shadow: 20px 20px 20px 30px var(--ball-back-hover-shadow);
+    }
+  }
+}
+
+.theme-dark {
+  --ball-back-color: #7928ca;
+  --ball-back-hover-shadow: #a21caf;
+}
+
+.theme-light {
+  --ball-back-color: #fc4792;
+  --ball-back-hover-shadow: #fc1475;
+}

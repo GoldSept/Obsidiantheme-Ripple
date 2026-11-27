@@ -1,0 +1,11 @@
+/* stylelint-disable-next-line selector-class-pattern -- 沿用笔记中的文件名类名 */
+.__single_file {
+  font-size: 13px;
+  font-style: italic;
+
+  &::before {
+    content: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAAUNJREFUOE9jZEAC0///V0DmE8vOZGR8AFPLCGNk/P+fcHPZ+/nEGoKsTj1KMHEGI+MCkBjcwKiP/+ufb3nfQI6Bkj6CDcv4GRuHsIET7bgZdGXY8Pr+4M0fDI1nv4PVEPSyIT8TgwIvE14D1z/5A5cnaCCpEUPQwEAZFgYHJXa85t589Ydh2o2fxHk5S4OdQV2MBa+BB+79ZIB5m6ALqe5lUg00jxJ07GBkPEBxwmblEXwg4sCwAJZLSDYQFFa2fAwLHzIwgAsRmKuQfURSXoYVAgrr/zuADPn7mEGB8T2D/KN6SD4m2YUwAyWi9v4Ha2bjf/B8gYkiRS7c8YHhwI/sffdBhrH7Gyc+CIREBlku3B8txCg76X/Cn3Nn69n7jR0fCCIKVgwDCRWwMO/KNf6vRw4z9CQGjxSQBK4qALmIJ5RGAToozxXx0B3ZAAAAAElFTkSuQmCC");
+    vertical-align: middle;
+    margin-right: 2px;
+  }
+}

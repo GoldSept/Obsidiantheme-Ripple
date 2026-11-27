@@ -1,0 +1,28 @@
+/* 明亮模式 */
+.theme-light {
+  --header-title-bg: #fff; /* 顶部标题栏背景色 */
+  --h2-color: #d6508b;
+  --h3-color: #002fa7;
+  --h4-color: #15cbf7;
+  --h5-color: #aa6a4c;
+  --code-background: #ffffff9a;
+}
+
+/* 暗黑模式 */
+.theme-dark {
+  --header-title-bg: #000; /* 顶部标题栏背景色 */
+  --text-normal: #fffff5db; /* 文字颜色 */
+  --h2-color: #559bed;
+  --h3-color: #81d8cf;
+  --h4-color: #dac9b9;
+  --h5-color: #aa6a4c;
+  --code-function: #88a1f8;
+  --code-string: #6ef798;
+  --code-keyword: #f9fba0;
+  --code-value: #ff8528;
+  --code-normal: #cfcfcf;
+  --code-property: #88a1f8;
+  --code-background: #191a1aab;
+  --quote-ball-color: #0fb7ff;
+  --icon-opacity: 1;
+}

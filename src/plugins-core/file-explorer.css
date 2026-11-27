@@ -1,0 +1,44 @@
+/* 侧边栏展开节点字体样式 - 过渡 */
+.mod-left-split {
+  .nav-file-title,
+  .nav-folder-title {
+    cursor: pointer;
+  }
+
+  .nav-folder-title {
+    transition: color 0.12s ease-out, font-weight 0.13s ease-out;
+
+    .nav-folder-collapse-indicator::after {
+      content: '🌒';
+    }
+  }
+
+  .nav-file {
+    .nav-file-title {
+      .nav-file-title-content::before {
+        content: '⭐';
+        position: absolute;
+        margin-left: calc(-1 * var(--size-4-5));
+        width: var(--size-4-4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: var(--icon-opacity);
+        color: var(--icon-color);
+        flex: 0 0 auto;
+      }
+    }
+  }
+}
+
+.mod-left-split .nav-folder-children .nav-folder:not(.is-collapsed) > .nav-folder-title {
+  :is(.svg-icon, .nav-folder-title-content) {
+    color: var(--color-accent-08);
+    font-weight: var(--font-bold);
+    text-shadow: 1px 1px 2px rgb(0 0 0 / 20%);
+  }
+
+  .nav-folder-collapse-indicator::after {
+    content: '🌕';
+  }
+}

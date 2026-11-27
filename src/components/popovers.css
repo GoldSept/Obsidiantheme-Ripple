@@ -1,0 +1,61 @@
+/* [设置 - 斜杠快捷命令 - 链接 - 第三方插件市场详情]窗口背景颜色 */
+:is(
+	.vertical-tab-content-container,
+	.suggestion-container,
+	.popover,
+	.modal-container .community-modal-details
+) {
+	background-color: var(--color-base-00);
+	box-shadow:
+		rgb(0 0 0 / 19%) 0 10px 20px,
+		rgb(0 0 0 / 23%) 0 6px 6px;
+}
+
+/* 保持弹出菜单的原生定位，给s水纹玻璃提供可读的底色。 */
+body > .menu:not(.mod-sheet) {
+	--ripple-glass-surface: transparent;
+	/* 若看不清字，使用下方值 */
+	/* --ripple-glass-surface: color-mix(in srgb, var(--background-secondary) 35%, transparent); */
+	--ripple-glass-default-frost: 12px;
+
+	box-shadow: var(--ripple-glass-outer-shadow, var(--menu-shadow));
+}
+
+body > .menu:not(.mod-sheet) > .menu-scroll {
+	position: relative;
+	z-index: 1;
+}
+
+/* 由于性能问题，仅开放 macOS 系统的弹出层动画效果 */
+@media (prefers-reduced-motion: no-preference) {
+	body.mod-macos {
+		& > .menu {
+			transform-origin: left top;
+			transform: translateZ(0);
+			animation-name: ripple-vault-menu-open;
+			animation-duration: 0.1s;
+			animation-fill-mode: backwards;
+		}
+
+		@keyframes ripple-vault-menu-open {
+			0% {
+				transform: scale(0);
+				filter: blur(10px);
+			}
+
+			50% {
+				filter: blur(20px);
+			}
+
+			70% {
+				transform: scale(1.05);
+				filter: blur(2px);
+			}
+
+			100% {
+				transform: scale(1);
+				filter: none;
+			}
+		}
+	}
+}

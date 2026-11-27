@@ -1,90 +1,97 @@
-This is a sample theme for Obsidian ([https://obsidian.md](https://obsidian.md/)).
+# Ripple
 
-## First time creating a theme?
+[简体中文](README_ZH.md)
 
-### Quick start
+Ripple is an Obsidian theme for light and dark mode. It adds offline gradients to note panes, ripple glass to rendered code blocks, colorful blockquotes, and distinct styles for heading levels. The file explorer marks folders with moons and files with stars.
 
-<img width="244" alt="Pasted image 20220822135601" src="https://user-images.githubusercontent.com/693981/186000386-4f4da987-fcaf-4aa5-aed4-e34b5901255d.png">
+## Installation
 
-First, select **Use this template** to create a copy of this repository under your GitHub profile. Then, clone your new repository to your computer.
+### Community themes
 
-Once you have the repository locally on your computer, there are a couple of placeholder fields you'll need to fill in.
+In Obsidian, go to **Settings → Appearance → Themes → Manage**, search for **Ripple**, and click **Use**.
 
-1. Inside the `manifest.json` file, update the placeholder fields to describe your theme. For example:
+### Manual installation
 
-  ```json
-  {
-    "name": "Moonstone",
-    "author": "Your Name",
-    "version": "0.0.0",
-    "minAppVersion": "1.10.6"
-  }
-  ```
+1. Download [manifest.json](manifest.json) and [theme.css](theme.css) from the repository root.
+2. Place both files in `.obsidian/themes/Ripple/` inside your vault.
+3. Go to **Settings → Appearance** and choose **Ripple** from the **Themes** dropdown. If Ripple has yet to appear in the list, reopen Obsidian.
 
-   - **name** is the name of your theme.
-   - **author** is your name.
-   - **version** is the version of your theme.
-   - **minAppVersion** should only be changed as you add new CSS from Obsidian updates.
+Ripple follows Obsidian's base color scheme. You can set the accent color under **Appearance**. If you previously used the Notes CSS snippets, disable the matching snippets to avoid duplicate rules and settings.
 
-After you have those fields configured, all that's left to do is add your styles! All of your CSS needs to be inside the file `theme.css` as a part of your [release](#releasing-versions).
+## Ripple glass customization
 
-For a deeper walkthrough, see the official [Build a theme](https://docs.obsidian.md/Themes/App+themes/Build+a+theme) tutorial.
+Ripple applies the default ripple glass effect to rendered code blocks and pop-up menus. The following plugins let you adjust both with the same settings.
 
-## Preparing your theme for the community directory
+1. In **Settings → Community plugins → Browse**, find, install, and enable **Style Settings**. It provides visual controls for blur, tint, and inner and outer shadows.
+2. To adjust **noise frequency** and **distortion strength** in real time, download both **Code Glass Controls** files and place them in `.obsidian/plugins/code-glass-controls/` inside your vault. [manifest.json](plugins/code-glass-controls/manifest.json) · [main.js](plugins/code-glass-controls/main.js)
+3. In **Settings → Community plugins**, refresh the installed plugins list and enable **Code Glass Controls**.
+4. Open **Settings → Style Settings → 水纹玻璃** (Ripple glass) and turn on **启用高级参数** (Enable advanced settings). Code Glass Controls applies the two slider values to the shared SVG filter.
 
-Before you can submit your theme to the [community directory](https://community.obsidian.md/), there are a few things you'll need to prepare.
+Code blocks being edited in Live Preview use Obsidian's editor layout.
 
-Review the [Theme guidelines](https://docs.obsidian.md/Themes/App+themes/Theme+guidelines) for best practices, such as using CSS variables, avoiding `!important`, and keeping assets local. Themes that don't follow them are more likely to break on future Obsidian versions or get flagged during review.
+## Custom styles in notes
 
-This template already includes [`stylelint-config-obsidianmd`](https://github.com/obsidianmd/stylelint-config), which enforces the same CSS rules used during theme review. Run `npm install` once, then `npm run lint` to check `theme.css` against them. This also runs automatically on every pull request via the [lint workflow](.github/workflows/lint.yml).
+Paste the HTML below into a note. Highlights and keycaps can appear inline. Place a file label on its own line with a blank line before the following code block. Use plain text inside the tags and put inline code and wikilinks outside them.
 
-### Add a screenshot thumbnail
+| Template file  | Purpose                       | HTML to copy                                     |
+| -------------- | ----------------------------- | ------------------------------------------------ |
+| `General.md` | General highlight             | `<mark class="general">Placeholder</mark>`     |
+| `Tip.md`     | Practical tip                 | `<mark class="tip">Placeholder</mark>`         |
+| `Warn.md`    | Caution                       | `<mark class="warn">Placeholder</mark>`        |
+| `Stress.md`  | Strong emphasis               | `<mark class="stress">Placeholder</mark>`      |
+| `Gray.md`    | Gray highlight                | `<mark class="gray">Placeholder</mark>`        |
+| `Dark.md`    | Dark highlight                | `<mark class="dark">Placeholder</mark>`        |
+| `Key.md`     | Keycap or keyboard shortcut   | `<button class="__key">Placeholder</button>`   |
+| `File.md`    | Filename above a code example | `<div class="__single_file">Placeholder</div>` |
 
-Inside the repository, include a screenshot thumbnail of your theme. We recommend storing it in a `screenshots` folder at the root of your repository, for example `screenshots/screenshot.png`. This image will be used for the small preview in the theme list.
+````markdown
+<mark class="tip">Check the input first</mark>, then call `validate`.
 
-Your screenshot file should be `16:9` aspect ratio.
-The recommended size is 512x288.
+Press <button class="__key">Ctrl</button> + <button class="__key">P</button> to open the command palette.
 
-### Releasing versions
+<div class="__single_file">index.js</div>
 
-Themes support [GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository), introduced in v0.16 of Obsidian. This lets you specify which versions of your theme are compatible with which versions of Obsidian.
-
-This repository already includes a [GitHub Actions workflow](.github/workflows/release.yml) that automates this. Pushing a tag matching your `manifest.json` version creates a draft release with `manifest.json` and `theme.css` attached, which you can then review and publish. See [Release your theme with GitHub Actions](https://docs.obsidian.md/Themes/App+themes/Release+your+theme+with+GitHub+Actions) for the full walkthrough.
-
-Before you push a tag, make sure `versions.json` is up to date. This file maps your theme's version to the minimum Obsidian version it's compatible with:
-
-```json
-{
-  "1.0.0": "1.10.6"
-}
+```js
+validate(input);
 ```
+````
 
-For the initial release of your theme, you shouldn't need to make any changes to this file. When you release a new version, add an entry for it:
+### Insert styles with Templates
 
-```json
-{
-  "1.0.0": "1.10.6",
-  "1.0.1": "1.10.6"
-}
-```
+1. In your vault's template folder (for example, `_templates/`), create a Markdown file for each style you use often. Paste the corresponding line of HTML from the table into each file.
+2. Enable **Templates** in **Settings → Core plugins** and select the folder in **Settings → Templates**.
+3. Place the cursor where you want the style, run **Insert template** from the command palette, and replace “Placeholder” with your text. You can also assign a shortcut to **Insert template** under **Settings → Hotkeys**.
 
-The "key" is your theme's version, and the "value" is the minimum version of Obsidian that version is compatible with. If a new version of your theme only works with an Insider build of Obsidian, set this value accordingly, so users on older versions of Obsidian won't be prompted to update to a version that won't work for them.
+You can reuse existing `General.md`, `Tip.md`, and other matching templates. [Obsidian Templates documentation](https://help.obsidian.md/plugins/templates)
 
-## Submit your theme for review
+## Local development
 
-To have your theme included in the Theme Gallery, you'll submit it through the Obsidian Community directory. Make sure you've [added a screenshot](#add-a-screenshot-thumbnail) and [published a release](#releasing-versions) first, since the submission form needs both.
+Use Node.js 22.12+ and npm in the theme directory. Edit the relevant module under `src/`. Run `npm ci` once to install the build tools. The build generates a minified `theme.css` for installation and a readable [theme.source.css](theme.source.css) with the modules in cascade order. Both files preserve the Style Settings configuration blocks.
 
-You'll also need a `LICENSE` file in the root of your repository, which isn't included in this template. See [Choose a License](https://choosealicense.com/) if you're not sure which one to use. See the official [Submit your theme](https://docs.obsidian.md/Themes/App+themes/Submit+your+theme) guide for more detail.
+Modules are organized by the part of Obsidian they style. Filenames use lowercase English and hyphens. The structure follows [Minimal&#39;s source entry point](https://github.com/kepano/obsidian-minimal/blob/master/src/scss/index.scss).
 
-1. Go to [community.obsidian.md](https://community.obsidian.md) and sign in with your Obsidian account.
-2. Link your GitHub account to your profile. This lets the directory verify that you own the repository you're submitting.
-3. In the sidebar, select **Themes**, then select **New theme**.
-4. Fill out the submission form:
-   - **GitHub repository URL** is your repository's URL, for example `https://github.com/your-username/your-repo-name`.
-   - **Owner** is who will own and maintain this entry, and doesn't have to match the repository's GitHub owner.
-   - **Screenshot path** is the path to your screenshot, relative to the repository root, for example `screenshots/screenshot.png`.
-   - For **Supported modes**, select Dark and/or Light depending on which your theme supports.
-5. Read and agree to the [Developer Policies](https://docs.obsidian.md/Developer+policies), and confirm that you'll continue to support your theme (or remove/transfer it if you can no longer provide support).
-6. Select **Submit**.
+| Directory             | Scope                                        | Examples                                                            |
+| --------------------- | -------------------------------------------- | ------------------------------------------------------------------- |
+| `src/variables/`    | Global variables and light and dark palettes | `root.css`, `theme.css`                                         |
+| `src/app/`          | Workspace and pane backgrounds               | `workspace.css`                                                   |
+| `src/components/`   | Interface components                         | `modals.css`, `popovers.css`                                    |
+| `src/content/`      | Note content                                 | `headings.css`, `code.css`, `blockquotes.css`, `tables.css` |
+| `src/features/`     | Custom markup and cross-component features   | `keyboard-keys.css`, `reduced-motion.css`                       |
+| `src/plugins-core/` | Obsidian core plugins                        | `file-explorer.css`, `graph.css`                                |
+| `src/plugins/`      | Community plugin and editor integrations     | `style-settings.css`, `monaco-editor.css`                       |
 
-The directory processes the `manifest.json` at the HEAD of your repository's default branch, so make sure it's accurate and committed before submitting. Obsidian downloads `manifest.json` and `theme.css` from the GitHub release whose tag matches the version in your manifest, which is why a published release is required.
+Add new modules to [src/modules.json](src/modules.json) in cascade order. The watcher rebuilds when you save a CSS module or edit the module list.
+
+| Command                      | Purpose                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------ |
+| `npm run build`            | Combine the CSS and write both outputs                        |
+| `npm run watch`            | Build once and rebuild when a module changes                                   |
+| `npm ci`, `npm run lint` | Install locked dependencies and lint the modules and readable bundle |
+
+Select Ripple in your test vault and run `npm run watch` to preview changes as Obsidian reloads the theme. Rebuild before a release and include both generated stylesheets alongside the modules.
+
+## Release checklist
+
+The manifest declares Obsidian 1.10.6 as the minimum version. Before a release, check light and dark mode, Reading view, Live Preview, narrow panes, and optional plugins on the minimum supported version and target platforms. Confirm the licenses for embedded assets and retain the repository's [LICENSE](LICENSE).
+
+Prepare a 16:9 screenshot of the theme in use (512 × 288 recommended). Check that `versions.json`, `manifest.json`, and the version tag agree. The release workflow generates a draft GitHub Release with `manifest.json` and `theme.css`. After publishing the release, follow the Obsidian community theme submission process. [Theme guidelines](https://docs.obsidian.md/Themes/App+themes/Theme+guidelines) · [Theme submission guide](https://docs.obsidian.md/themes/app-themes/submit-theme)

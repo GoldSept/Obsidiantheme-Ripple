@@ -1,0 +1,13 @@
+.markdown-preview-view .mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-top: 12px;
+}
+
+.mermaid {
+  g text span,
+  g text,
+  [class~="nodeLabel"] {
+    letter-spacing: -0.2px;
+  }
+}

@@ -1,11 +1,15 @@
 {
-    "name": "sample-obsidian-theme",
+    "name": "ripple",
     "version": "1.0.0",
 	"scripts": {
+		"build": "node build.mjs",
+		"watch": "node build.mjs --watch",
 		"version": "node version-bump.mjs && git add manifest.json versions.json",
-		"lint": "stylelint \"**/*.css\""
+		"lint": "stylelint \"src/**/*.css\" theme.source.css"
 	},
 	"devDependencies": {
+		"esbuild": "^0.28.2",
+		"postcss": "^8.5.33",
 		"stylelint": "^17.0.0",
 		"stylelint-config-obsidianmd": "^0.1.0"
 	}
